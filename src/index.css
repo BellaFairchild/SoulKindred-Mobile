@@ -1,6 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 
+@theme inline {
+  --font-sans: 'Manrope', sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --color-base: var(--base);
+  --color-panel: var(--panel);
+  --color-layer: var(--layer);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-lilac: var(--lilac);
+  --color-gold: var(--gold);
+  --color-teal: var(--teal);
+}
+
+@keyframes breathe {
+  50% { transform: scale(1.14); }
+}
+
 @layer base {
+  :root {
+    color-scheme: dark;
+    --base: #131528;
+    --panel: #1b1e34;
+    --layer: #252843;
+    --ink: #f8f7fc;
+    --muted: #b5b6cd;
+    --line: #363952;
+    --lilac: #c6b6ff;
+    --gold: #eac477;
+    --teal: #77d3d0;
+  }
+  [data-light='true'] {
+    color-scheme: light;
+    --base: #f8f7fc;
+    --panel: #fff;
+    --layer: #eee9ff;
+    --ink: #171b32;
+    --muted: #53526c;
+    --line: #d9d2ea;
+    --lilac: #5735a2;
+    --gold: #78551d;
+    --teal: #166d70;
+  }
+  body { background: var(--base); color: var(--ink); }
+  button:not(:disabled), summary { cursor: pointer; }
+  [data-reduce='true'] *, [data-reduce='true'] *::before, [data-reduce='true'] *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
