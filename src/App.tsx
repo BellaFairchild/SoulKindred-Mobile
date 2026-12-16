@@ -26,7 +26,7 @@ const sectionFor=(id:number)=>id>=44&&id<=47?44:id>=32&&id<=36?32:id>=37&&id<=43
 const drawer:[number,string,Icon3DName][]=[
   [15,'My Kindreds','kindreds'],
   [8,'Companion Creator','creator'],
-  [19,'Kindred Worlds','worlds'],
+  [19,'Kindred Maps','worlds'],
   [55,'My Kindred Home','home'],
   [52,'Journey Passport','passport'],
   [48,'Kindred Rewards','rewards'],
