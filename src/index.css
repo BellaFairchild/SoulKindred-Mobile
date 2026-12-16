@@ -13,6 +13,24 @@
   --color-lilac: var(--lilac);
   --color-gold: var(--gold);
   --color-teal: var(--teal);
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.4rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.7rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2.1rem;
+  --text-3xl--line-height: 1.18;
+  --text-4xl: 2.55rem;
+  --text-4xl--line-height: 1.12;
+  --text-5xl: 3.35rem;
+  --text-5xl--line-height: 1.06;
 }
 
 @keyframes breathe {
@@ -44,7 +62,7 @@
     --gold: #78551d;
     --teal: #166d70;
   }
-  body { background: var(--base); color: var(--ink); }
+  body { background: var(--base); color: var(--ink); font-size: 1.125rem; line-height: 1.55; }
   button:not(:disabled), summary { cursor: pointer; }
   [data-reduce='true'] *, [data-reduce='true'] *::before, [data-reduce='true'] *::after {
     animation-duration: 0.01ms !important;
