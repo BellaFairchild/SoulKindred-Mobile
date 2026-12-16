@@ -34,7 +34,7 @@ export function Wellness(){
     return <Card className="grid justify-items-center gap-4 text-center">
       <div className="relative my-3 grid size-40 place-items-center">
         <motion.span aria-hidden="true" animate={!settings.reduced&&running&&id===39?{scale:inhaling?1.35:0.9,opacity:inhaling?0.45:0.18}:!settings.reduced&&id===41?{scale:[1,1.12,1],opacity:[0.22,0.4,0.22]}:{scale:1,opacity:0.2}} transition={id===41?{duration:6,repeat:Infinity,ease:'easeInOut'}:{duration:3.8,ease:'easeInOut'}} className="pointer-events-none absolute inset-1 rounded-full bg-gradient-to-br from-[#45b8be66] to-[#a78bfa66] blur-md"/>
-        <motion.div animate={!settings.reduced&&running&&id===39?{scale:inhaling?1.22:0.92}:{scale:1}} transition={{duration:3.8,ease:'easeInOut'}} className="relative grid size-32 place-items-center rounded-full border border-lilac bg-layer text-lilac shadow-[0_0_32px_-8px_rgba(167,139,250,0.65)]"><Icon name={id===41?'moon':id===40?'leaf':'sun'} size={40}/></motion.div>
+        <motion.div animate={!settings.reduced&&running&&id===39?{scale:inhaling?1.22:0.92}:{scale:1}} transition={{duration:3.8,ease:'easeInOut'}} className="relative grid size-34 place-items-center rounded-full border border-lilac bg-layer text-lilac shadow-[0_0_32px_-8px_rgba(167,139,250,0.65)]"><Icon name={id===41?'moon':id===40?'leaf':'sun'} size={48}/></motion.div>
       </div>
       <h2 className="font-display text-3xl">{label}</h2>
       <AnimatePresence mode="wait"><motion.p key={instruction} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-6}} transition={{duration:0.25,ease:cozyEase}} role="status" className="max-w-md text-muted">{instruction}</motion.p></AnimatePresence>

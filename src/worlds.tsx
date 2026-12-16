@@ -27,7 +27,7 @@ function WorldMap({choose,cinematic}:{choose:(region:number)=>void;cinematic:boo
         whileHover={{scale:1.18,y:-3}}
         whileTap={{scale:0.92}}
         transition={{delay:i*0.06,...tactileSpring}}
-        className="absolute grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#ddd6fe] bg-[#25213f] text-[#ddd6fe] shadow-[0_8px_20px_-4px_rgba(167,139,250,0.6)] hover:bg-[#563e80]"
+        className="absolute grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#ddd6fe] bg-[#25213f] text-[#ddd6fe] shadow-[0_8px_20px_-4px_rgba(167,139,250,0.6)] hover:bg-[#563e80]"
       >
         {cinematic&&i<2&&(
           <motion.span
@@ -37,7 +37,7 @@ function WorldMap({choose,cinematic}:{choose:(region:number)=>void;cinematic:boo
             className="pointer-events-none absolute inset-0 rounded-full border border-[#c6b6ff]"
           />
         )}
-        <Icon name={i===5?'moon':i===4?'home':'map'} size={18}/>
+        <Icon name={i===5?'moon':i===4?'home':'map'} size={23}/>
       </motion.button>
     ))}
   </section>
@@ -87,7 +87,7 @@ export function Worlds(){
     <motion.div variants={staggerList} initial="hidden" animate="show" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {list.map(j=>(
         <motion.div key={j.id} variants={staggerItem} whileHover={{y:-4}} transition={tactileSpring}>
-          <Card className="h-full overflow-hidden !p-0"><Art name={j.img} className="h-32 w-full"/><div className="grid gap-2 p-4"><p className="text-xs font-extrabold tracking-wide text-lilac">{j.meta}</p><h2 className="font-display text-2xl">{titles[j.id-1]}</h2><p className="text-sm text-muted">{j.desc}</p><Button onClick={()=>jump(j.id)}>{owned(j.id)?'Explore':'Preview premium journey'} <Icon name="arrow" size={17}/></Button></div></Card>
+          <Card className="h-full overflow-hidden !p-0"><Art name={j.img} className="h-32 w-full"/><div className="grid gap-2 p-4"><p className="text-xs font-extrabold tracking-wide text-lilac">{j.meta}</p><h2 className="font-display text-2xl">{titles[j.id-1]}</h2><p className="text-sm text-muted">{j.desc}</p><Button onClick={()=>jump(j.id)}>{owned(j.id)?'Explore':'Preview premium journey'} <Icon name="arrow" size={21}/></Button></div></Card>
         </motion.div>
       ))}
       {!list.length&&<Card>No journeys match this filter.</Card>}
@@ -103,7 +103,7 @@ export function Worlds(){
     <AnimatePresence>
       {releasedKey>0&&cinematic&&(
         <motion.div key={releasedKey} aria-hidden="true" initial={{opacity:1,y:50,scale:1,rotate:-8}} animate={{opacity:0,y:-120,scale:0.3,rotate:18}} exit={{opacity:0}} transition={{duration:1.3,ease:cozyEase}} className="pointer-events-none absolute bottom-24 left-1/2 -z-10 grid size-14 -translate-x-1/2 place-items-center rounded-xl border border-[#ffe39e] bg-[#eac47733] text-[#fff3c4] shadow-[0_0_32px_#eac477] backdrop-blur-sm">
-          <Icon name="fire" size={26}/>
+          <Icon name="fire" size={32}/>
         </motion.div>
       )}
     </AnimatePresence>

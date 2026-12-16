@@ -70,7 +70,7 @@ export default function App() {
         <div className="flex items-center gap-3">
           <IconButton label="Open menu" name="menu" onClick={()=>open('drawer')} className="!bg-transparent"/>
           <motion.button whileHover={{scale:1.02}} whileTap={{scale:0.97}} transition={tactileSpring} onClick={()=>go(16)} className="flex min-h-11 items-center gap-2" aria-label="SoulKindred Home">
-            <motion.span whileHover={{rotate:-6,scale:1.08}} transition={tactileSpring} className="grid size-9 place-items-center rounded-xl bg-[#272148] shadow-[0_6px_16px_-6px_rgba(167,139,250,0.65)]"><Art name="mark" className="size-8 object-contain"/></motion.span>
+            <motion.span whileHover={{rotate:-6,scale:1.08}} transition={tactileSpring} className="grid size-11 place-items-center rounded-xl bg-[#272148] shadow-[0_6px_16px_-6px_rgba(167,139,250,0.65)]"><Art name="mark" className="size-9 object-contain"/></motion.span>
             <span className="font-display text-[24px] tracking-tight sm:text-[27px]">SoulKindred<span className="text-lilac">.</span></span>
           </motion.button>
         </div>
@@ -86,20 +86,20 @@ export default function App() {
             className="flex h-11 items-center gap-2 rounded-xl border border-line bg-panel px-3 text-sm font-extrabold text-gold shadow-[0_4px_14px_-8px_rgba(234,196,119,0.55)] hover:border-gold/60"
             aria-label={`${balance} Kindred Sparks`}
           >
-            <Spark size={17}/>{balance}<span className="hidden sm:inline">Sparks</span>
+            <Spark size={22}/>{balance}<span className="hidden sm:inline">Sparks</span>
           </motion.button>
           <IconButton name="bell" label="Notifications" onClick={()=>open('notifications')} className="hidden !bg-transparent sm:grid"/>
-          <motion.button whileHover={{scale:1.07}} whileTap={{scale:0.93}} transition={tactileSpring} aria-label="Companion profile" onClick={()=>go(15)} className="hidden size-11 place-items-center rounded-full border border-line hover:border-lilac min-[365px]:grid"><Art name={`avatar-${state.companion.avatar}`} className="size-9 rounded-full"/></motion.button>
+          <motion.button whileHover={{scale:1.07}} whileTap={{scale:0.93}} transition={tactileSpring} aria-label="Companion profile" onClick={()=>go(15)} className="hidden size-12 place-items-center rounded-full border border-line hover:border-lilac min-[365px]:grid"><Art name={`avatar-${state.companion.avatar}`} className="size-10 rounded-full"/></motion.button>
         </div>
       </div>
     </header>
-    <main ref={main} tabIndex={-1} className="mx-auto max-w-[1232px] px-4 pt-6 pb-28 outline-none sm:px-7 lg:pt-8">
+    <main ref={main} tabIndex={-1} className="mx-auto max-w-[1232px] px-4 pt-6 pb-32 outline-none sm:px-7 lg:pt-8">
       <AnimatePresence mode="wait">
       {id===16 ? (
         <motion.div key="home-16" variants={staggerList} initial="hidden" animate="show" exit={{opacity:0,y:-8,transition:{duration:0.18,ease:cozyEase}}}>
           <motion.div variants={staggerItem} className="mb-5 flex flex-wrap items-end justify-between gap-3 lg:mb-6">
-            <div><div className="mb-2 flex items-center gap-2 text-sm font-extrabold tracking-[.14em] text-lilac"><Icon name="moon" size={17}/> YOUR LITTLE CORNER OF THE UNIVERSE</div><h1 className="font-display text-[38px] leading-[1.08] tracking-[-.035em] sm:text-[54px]">Welcome back, Jamie<span className="text-lilac">.</span></h1><p className="mt-2 text-sm text-muted sm:text-base">Make yourself at home. There’s no rush here.</p></div>
-            <motion.button whileHover={{y:-2,scale:1.015}} whileTap={{scale:0.97}} transition={tactileSpring} onClick={()=>go(48)} className="flex min-h-12 items-center gap-3 rounded-xl border border-line bg-panel px-4 text-left hover:border-lilac"><span className="text-lilac"><Icon name="calendar" size={19}/></span><span className="text-sm"><strong>{days} Days Together</strong><span className="ml-2 hidden text-muted xl:inline">· Little moments add up</span></span></motion.button>
+            <div><div className="mb-2 flex items-center gap-2 text-sm font-extrabold tracking-[.14em] text-lilac"><Icon name="moon" size={22}/> YOUR LITTLE CORNER OF THE UNIVERSE</div><h1 className="font-display text-[38px] leading-[1.08] tracking-[-.035em] sm:text-[54px]">Welcome back, Jamie<span className="text-lilac">.</span></h1><p className="mt-2 text-sm text-muted sm:text-base">Make yourself at home. There’s no rush here.</p></div>
+            <motion.button whileHover={{y:-2,scale:1.015}} whileTap={{scale:0.97}} transition={tactileSpring} onClick={()=>go(48)} className="flex min-h-12 items-center gap-3 rounded-xl border border-line bg-panel px-4 text-left hover:border-lilac"><span className="text-lilac"><Icon name="calendar" size={24}/></span><span className="text-sm"><strong>{days} Days Together</strong><span className="ml-2 hidden text-muted xl:inline">· Little moments add up</span></span></motion.button>
           </motion.div>
           <div className={`grid gap-5 ${immersive?'':'lg:grid-cols-[minmax(0,1fr)_312px]'}`}>
             <motion.section layout transition={{duration:0.42,ease:cozyEase}} variants={staggerItem} aria-label="Your sanctuary" className="relative isolate flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[24px] border border-[#47435e] bg-[#211d36] p-4 text-[#f8f7fc] shadow-[0_22px_50px_-24px_rgba(9,10,24,0.9)] sm:min-h-[408px] sm:p-5">
@@ -139,8 +139,8 @@ export default function App() {
             <AnimatePresence initial={false}>
               {!immersive&&(
                 <motion.section key="home-side" variants={staggerItem} initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:16}} transition={{duration:0.32,ease:cozyEase}} aria-label="Together today" className="flex flex-col gap-3">
-                  <motion.div whileHover={{y:-2}} transition={tactileSpring} className="rounded-[22px] border border-[#66528d] bg-gradient-to-br from-layer to-panel p-4 shadow-[0_14px_30px_-18px_rgba(167,139,250,0.45)]"><div className="mb-2 flex items-center gap-2 text-sm font-extrabold text-lilac"><Icon name="heart" size={17}/> DAILY CHECK-IN</div><h2 className="font-display text-[27px]">How are you, really?</h2><p className="mt-1 text-sm text-muted">Take a little moment for yourself.</p><Button kind="primary" className="mt-3 w-full justify-between" onClick={()=>go(38)}>{state.moods[day()]?'View today’s check-in':'Check in'} <Icon name="arrow" size={18}/></Button></motion.div>
-                  <div className="flex items-center justify-between gap-2"><h2 className="font-display text-xl">Together today</h2><motion.button type="button" title={activities?'Collapse activities':'Expand activities'} aria-label={activities?'Collapse activities':'Expand activities'} aria-pressed={activities} onClick={()=>setActivities(!activities)} whileTap={{scale:0.9}} className="grid size-11 shrink-0 place-items-center rounded-xl text-ink hover:bg-layer"><motion.span animate={{rotate:activities?90:0}} transition={tactileSpring}><Icon name="chevron" size={19}/></motion.span></motion.button></div>
+                  <motion.div whileHover={{y:-2}} transition={tactileSpring} className="rounded-[22px] border border-[#66528d] bg-gradient-to-br from-layer to-panel p-4 shadow-[0_14px_30px_-18px_rgba(167,139,250,0.45)]"><div className="mb-2 flex items-center gap-2 text-sm font-extrabold text-lilac"><Icon name="heart" size={22}/> DAILY CHECK-IN</div><h2 className="font-display text-[27px]">How are you, really?</h2><p className="mt-1 text-sm text-muted">Take a little moment for yourself.</p><Button kind="primary" className="mt-3 w-full justify-between" onClick={()=>go(38)}>{state.moods[day()]?'View today’s check-in':'Check in'} <Icon name="arrow" size={22}/></Button></motion.div>
+                  <div className="flex items-center justify-between gap-2"><h2 className="font-display text-xl">Together today</h2><motion.button type="button" title={activities?'Collapse activities':'Expand activities'} aria-label={activities?'Collapse activities':'Expand activities'} aria-pressed={activities} onClick={()=>setActivities(!activities)} whileTap={{scale:0.9}} className="grid size-12 shrink-0 place-items-center rounded-xl text-ink hover:bg-layer"><motion.span animate={{rotate:activities?90:0}} transition={tactileSpring}><Icon name="chevron" size={24}/></motion.span></motion.button></div>
                   <AnimatePresence initial={false}>
                     {activities&&(
                       <motion.div key="activities-list" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:0.28,ease:cozyEase}} className="overflow-hidden">
@@ -155,14 +155,14 @@ export default function App() {
           <AnimatePresence initial={false}>
             {!immersive&&(
               <motion.section key="home-worlds" variants={staggerItem} initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} exit={{opacity:0,y:12}} transition={{duration:0.32,ease:cozyEase}} className="mt-8">
-                <div className="mb-4 flex flex-wrap items-end justify-between gap-2"><div><p className="mb-1 text-sm font-extrabold tracking-[.14em] text-lilac">KINDRED WORLDS</p><h2 className="font-display text-[33px] tracking-tight sm:text-[38px]">A little further from everyday</h2></div><Button kind="ghost" onClick={()=>go(19)}>View world map <Icon name="arrow" size={17}/></Button></div>
+                <div className="mb-4 flex flex-wrap items-end justify-between gap-2"><div><p className="mb-1 text-sm font-extrabold tracking-[.14em] text-lilac">KINDRED WORLDS</p><h2 className="font-display text-[33px] tracking-tight sm:text-[38px]">A little further from everyday</h2></div><Button kind="ghost" onClick={()=>go(19)}>View world map <Icon name="arrow" size={21}/></Button></div>
                 <div className="grid gap-4 sm:grid-cols-3">{journeys.slice(0,3).map(j=>(
                   <motion.button key={j.id} whileHover={{y:-5,scale:1.01}} whileTap={{scale:0.985}} transition={tactileSpring} onClick={()=>{pick({destination:j.id});go(21)}} className="group relative isolate min-h-40 overflow-hidden rounded-2xl border border-line p-4 text-left text-white shadow-[0_14px_30px_-18px_rgba(9,10,24,0.8)] hover:border-lilac sm:min-h-44">
                     <Art name={j.img} className="absolute inset-0 -z-20 size-full transition-transform duration-500 ease-out group-hover:scale-108"/>
                     <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#100d20] via-[#100d2052] to-transparent"/>
                     <div className="flex min-h-32 items-end justify-between gap-2">
                       <div><div className="text-xs font-extrabold tracking-wider text-[#e0d6ff]">{j.meta}</div><div className="mt-1 font-display text-[28px]">{titles[j.id-1]}</div></div>
-                      <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/35 bg-[#161225e6] transition-transform duration-300 group-hover:translate-x-1 group-hover:border-lilac"><Icon name="arrow" size={17}/></span>
+                      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/35 bg-[#161225e6] transition-transform duration-300 group-hover:translate-x-1 group-hover:border-lilac"><Icon name="arrow" size={21}/></span>
                     </div>
                   </motion.button>
                 ))}</div>
@@ -201,7 +201,7 @@ export default function App() {
                   whileHover={{y:-2}}
                   whileTap={{scale:0.92}}
                   transition={tactileSpring}
-                  className={`relative flex min-h-[60px] flex-col items-center justify-center gap-0.5 rounded-2xl text-xs font-extrabold transition-colors sm:text-sm ${active?'text-lilac':'text-muted hover:text-ink'}`}
+                  className={`relative flex min-h-[68px] flex-col items-center justify-center gap-1 rounded-2xl py-1 text-xs font-extrabold transition-colors sm:text-sm ${active?'text-lilac':'text-muted hover:text-ink'}`}
                 >
                   {active&&(
                     <motion.span
@@ -218,7 +218,7 @@ export default function App() {
                         className="pointer-events-none absolute -inset-1.5 rounded-full bg-[#a78bfa38] blur-md"
                       />
                     )}
-                    <Icon3D name={t.icon3d} size={28} active={active}/>
+                    <Icon3D name={t.icon3d} size={36} active={active}/>
                   </span>
                   <span className="relative">{t.label}</span>
                 </motion.button>
@@ -296,7 +296,7 @@ export default function App() {
               <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
                 {(['home','journal','chat','wellness','kindreds','creator','worlds','passport','rewards','boutique','notifications','subscription','profile','settings','help','theme-dark','theme-light','theme-system'] as Icon3DName[]).map(icon=>(
                   <motion.div key={icon} whileHover={{y:-3,scale:1.08}} transition={tactileSpring} className="grid justify-items-center gap-1 rounded-xl border border-line bg-layer/70 p-2 text-center">
-                    <Icon3D name={icon} size={32}/>
+                    <Icon3D name={icon} size={40}/>
                     <span className="text-xs font-bold text-muted">{icon}</span>
                   </motion.div>
                 ))}

@@ -23,7 +23,7 @@ export type Icon3DName =
 
 export function Icon3D({
   name,
-  size = 28,
+  size = 36,
   active = false,
   className = '',
 }: {
