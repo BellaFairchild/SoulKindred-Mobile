@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
+import { BottomNav, type NavTab } from './BottomNav'
 import { Context, type Selection, type Settings } from './context'
 import { Icon3D, type Icon3DName } from './icons3d'
 import { AmbientSparks, cozyEase, drawerItem, drawerList, staggerItem, staggerList, tactileSpring } from './motion'
@@ -12,7 +13,7 @@ const Wellness=lazy(()=>import('./wellness').then(m=>({default:m.Wellness})))
 const Collections=lazy(()=>import('./collections').then(m=>({default:m.Collections})))
 const Universe=lazy(()=>import('./universe').then(m=>({default:m.Universe})))
 
-const tabs:{id:number;label:string;icon3d:Icon3DName}[]=[
+const tabs:NavTab[]=[
   {id:16,label:'Home',icon3d:'home'},
   {id:44,label:'Journal',icon3d:'journal'},
   {id:32,label:'Chat',icon3d:'chat'},
@@ -93,7 +94,7 @@ export default function App() {
         </div>
       </div>
     </header>
-    <main ref={main} tabIndex={-1} className="mx-auto max-w-[1232px] px-4 pt-6 pb-32 outline-none sm:px-7 lg:pt-8">
+    <main ref={main} tabIndex={-1} className="mx-auto max-w-[1232px] px-4 pt-6 pb-36 outline-none sm:px-7 lg:pt-8">
       <AnimatePresence mode="wait">
       {id===16 ? (
         <motion.div key="home-16" variants={staggerList} initial="hidden" animate="show" exit={{opacity:0,y:-8,transition:{duration:0.18,ease:cozyEase}}}>
@@ -181,51 +182,13 @@ export default function App() {
     </main>
     <AnimatePresence>
       {showTabs&&(
-        <motion.nav
-          key="bottom-tabs"
-          initial={{y:76,opacity:0}}
-          animate={{y:0,opacity:1}}
-          exit={{y:76,opacity:0}}
-          transition={{type:'spring',stiffness:360,damping:32}}
-          aria-label="Main navigation"
-          className="fixed inset-x-0 bottom-0 z-20 border-t border-line/80 bg-base/90 px-3 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_36px_-18px_rgba(9,10,24,0.85)] backdrop-blur-xl"
-        >
-          <div className="mx-auto grid max-w-[580px] grid-cols-4 gap-1.5 py-2">
-            {tabs.map(t=>{
-              const active=sectionFor(id)===t.id
-              return (
-                <motion.button
-                  key={t.id}
-                  aria-current={active?'page':undefined}
-                  onClick={()=>go(t.id)}
-                  whileHover={{y:-2}}
-                  whileTap={{scale:0.92}}
-                  transition={tactileSpring}
-                  className={`relative flex min-h-[68px] flex-col items-center justify-center gap-1 rounded-2xl py-1 text-xs font-extrabold transition-colors sm:text-sm ${active?'text-lilac':'text-muted hover:text-ink'}`}
-                >
-                  {active&&(
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{type:'spring',stiffness:400,damping:30}}
-                      className="absolute inset-0 -z-10 rounded-2xl border border-lilac/35 bg-layer/90 shadow-[0_0_24px_-6px_rgba(167,139,250,0.65)]"
-                    />
-                  )}
-                  <span className="relative grid place-items-center">
-                    {active&&(
-                      <motion.span
-                        layoutId="nav-icon-glow"
-                        transition={{type:'spring',stiffness:360,damping:28}}
-                        className="pointer-events-none absolute -inset-1.5 rounded-full bg-[#a78bfa38] blur-md"
-                      />
-                    )}
-                    <Icon3D name={t.icon3d} size={36} active={active}/>
-                  </span>
-                  <span className="relative">{t.label}</span>
-                </motion.button>
-              )
-            })}
-          </div>
-        </motion.nav>
+        <BottomNav
+          tabs={tabs}
+          activeId={sectionFor(id)}
+          onSelect={go}
+          light={light}
+          reduced={settings.reduced}
+        />
       )}
     </AnimatePresence>
     <AnimatePresence>
@@ -237,7 +200,7 @@ export default function App() {
           animate={{opacity:1,y:0,scale:1}}
           exit={{opacity:0,y:16,scale:0.95}}
           transition={tactileSpring}
-          className="fixed inset-x-4 bottom-24 z-40 mx-auto max-w-md rounded-xl border border-lilac bg-layer/95 p-3 text-sm font-bold text-ink shadow-[0_14px_34px_-10px_rgba(167,139,250,0.55)] backdrop-blur-md"
+          className="fixed inset-x-4 bottom-32 z-40 mx-auto max-w-md rounded-xl border border-lilac bg-layer/95 p-3 text-sm font-bold text-ink shadow-[0_14px_34px_-10px_rgba(167,139,250,0.55)] backdrop-blur-md"
         >
           {notice}
         </motion.div>
