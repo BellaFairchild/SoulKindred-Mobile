@@ -3,7 +3,7 @@ import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import { BottomNav, type NavTab } from './BottomNav'
 import { Context, type Selection, type Settings } from './context'
 import { Icon3D, type Icon3DName } from './icons3d'
-import { AmbientSparks, cozyEase, drawerItem, drawerList, staggerItem, staggerList, tactileSpring } from './motion'
+import { AmbientSparks, cozyEase, drawerItem, drawerList, LightPass, staggerItem, staggerList, tactileSpring } from './motion'
 import { initialCompanion, seed, titles, journeys, future, flows, day } from './prototype'
 import { Art, Button, Card, Dialog, Icon, IconButton, Row, Spark, Wave } from './ui'
 const Creator=lazy(()=>import('./creator').then(m=>({default:m.Creator})))
@@ -64,15 +64,16 @@ export default function App() {
   const themeIcon:Icon3DName=settings.theme==='Dark'?'theme-dark':settings.theme==='Light'?'theme-light':'theme-system'
   const start=(n:number,scenario='Normal')=>{reset();pick({scenario});if(n!==16){history.pushState({sk:true},'',`#${n}`);setId(n)}open('')}
   const context={id,go,back,state,update,select,pick,settings,prefs,draft,changeDraft,draftMemory,setDraftMemory,toast,open,toggleAudio:()=>setAudio(a=>!a),audio,reset,setGuard}
-  return <MotionConfig reducedMotion={settings.reduced?'always':'user'}><Context.Provider value={context}><div data-light={light} data-reduce={settings.reduced} className="min-h-dvh bg-base text-ink transition-colors duration-300">
+  return <MotionConfig reducedMotion={settings.reduced?'always':'user'}><Context.Provider value={context}><div data-light={light} data-reduce={settings.reduced} className="sk-canvas min-h-dvh text-ink transition-colors duration-300">
     <audio ref={ambient} src="/art/ambience.wav" loop preload="none"/>
-    <header className="sticky top-0 z-20 border-b border-line bg-base/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-20 bg-[var(--header-bg)] shadow-[0_6px_28px_-12px_rgba(56,215,255,0.45)] backdrop-blur-2xl">
+      <LightPass active={!settings.reduced} duration={6.6} />
       <div className="mx-auto flex h-[70px] max-w-[1232px] items-center justify-between gap-3 px-4 sm:px-7 lg:h-[76px]">
         <div className="flex items-center gap-3">
           <IconButton label="Open menu" name="menu" onClick={()=>open('drawer')} className="!bg-transparent"/>
           <motion.button whileHover={{scale:1.02}} whileTap={{scale:0.97}} transition={tactileSpring} onClick={()=>go(16)} className="flex min-h-11 items-center gap-2" aria-label="SoulKindred Home">
-            <motion.span whileHover={{rotate:-6,scale:1.08}} transition={tactileSpring} className="grid size-11 place-items-center rounded-xl bg-[#272148] shadow-[0_6px_16px_-6px_rgba(167,139,250,0.65)]"><Art name="mark" className="size-9 object-contain"/></motion.span>
-            <span className="font-display text-[24px] tracking-tight sm:text-[27px]">SoulKindred<span className="text-lilac">.</span></span>
+            <motion.span whileHover={{rotate:-6,scale:1.08}} transition={tactileSpring} className="grid size-11 place-items-center rounded-xl border border-[#67f3ff88] bg-[radial-gradient(circle_at_30%_25%,#1b3e78,#0d1b3d)] shadow-[0_0_20px_-4px_rgba(82,235,255,0.7)]"><Art name="mark" className="size-9 object-contain"/></motion.span>
+            <span className="font-display text-[24px] tracking-tight sm:text-[27px]">SoulKindred<span className="text-cyan">.</span></span>
           </motion.button>
         </div>
         <div className="flex items-center gap-2 sm:gap-3">
@@ -84,26 +85,27 @@ export default function App() {
             whileTap={{scale:0.95}}
             transition={tactileSpring}
             onClick={()=>go(50)}
-            className="flex h-11 items-center gap-2 rounded-xl border border-line bg-panel px-3 text-sm font-extrabold text-gold shadow-[0_4px_14px_-8px_rgba(234,196,119,0.55)] hover:border-gold/60"
+            className="sk-glass-interactive flex h-12 items-center gap-2 rounded-2xl px-3.5 text-sm font-extrabold text-gold"
             aria-label={`${balance} Kindred Sparks`}
           >
             <Spark size={22}/>{balance}<span className="hidden sm:inline">Sparks</span>
           </motion.button>
           <IconButton name="bell" label="Notifications" onClick={()=>open('notifications')} className="hidden !bg-transparent sm:grid"/>
-          <motion.button whileHover={{scale:1.07}} whileTap={{scale:0.93}} transition={tactileSpring} aria-label="Companion profile" onClick={()=>go(15)} className="hidden size-12 place-items-center rounded-full border border-line hover:border-lilac min-[365px]:grid"><Art name={`avatar-${state.companion.avatar}`} className="size-10 rounded-full"/></motion.button>
+          <motion.button whileHover={{scale:1.07}} whileTap={{scale:0.93}} transition={tactileSpring} aria-label="Companion profile" onClick={()=>go(15)} className="hidden size-12 place-items-center rounded-full border-[1.5px] border-[#67f3ff99] bg-layer/70 shadow-[0_0_18px_-3px_rgba(82,235,255,0.7)] hover:border-[#b4f9ff] min-[365px]:grid"><Art name={`avatar-${state.companion.avatar}`} className="size-10 rounded-full"/></motion.button>
         </div>
       </div>
+      <div aria-hidden="true" className="h-[1.5px] w-full opacity-90" style={{background:'var(--rim-gradient)'}}/>
     </header>
     <main ref={main} tabIndex={-1} className="mx-auto max-w-[1232px] px-4 pt-6 pb-36 outline-none sm:px-7 lg:pt-8">
       <AnimatePresence mode="wait">
       {id===16 ? (
         <motion.div key="home-16" variants={staggerList} initial="hidden" animate="show" exit={{opacity:0,y:-8,transition:{duration:0.18,ease:cozyEase}}}>
           <motion.div variants={staggerItem} className="mb-5 flex flex-wrap items-end justify-between gap-3 lg:mb-6">
-            <div><div className="mb-2 flex items-center gap-2 text-sm font-extrabold tracking-[.14em] text-lilac"><Icon name="moon" size={22}/> YOUR LITTLE CORNER OF THE UNIVERSE</div><h1 className="font-display text-[38px] leading-[1.08] tracking-[-.035em] sm:text-[54px]">Welcome back, Jamie<span className="text-lilac">.</span></h1><p className="mt-2 text-sm text-muted sm:text-base">Make yourself at home. There’s no rush here.</p></div>
-            <motion.button whileHover={{y:-2,scale:1.015}} whileTap={{scale:0.97}} transition={tactileSpring} onClick={()=>go(48)} className="flex min-h-12 items-center gap-3 rounded-xl border border-line bg-panel px-4 text-left hover:border-lilac"><span className="text-lilac"><Icon name="calendar" size={24}/></span><span className="text-sm"><strong>{days} Days Together</strong><span className="ml-2 hidden text-muted xl:inline">· Little moments add up</span></span></motion.button>
+            <div><div className="mb-2 flex items-center gap-2 text-sm font-extrabold tracking-[.14em] text-cyan"><Icon name="moon" size={22}/> YOUR LITTLE CORNER OF THE UNIVERSE</div><h1 className="font-display text-[38px] leading-[1.08] tracking-[-.035em] sm:text-[54px]">Welcome back, Jamie<span className="text-cyan">.</span></h1><p className="mt-2 text-sm text-muted sm:text-base">Make yourself at home. There’s no rush here.</p></div>
+            <motion.button whileHover={{y:-2,scale:1.015}} whileTap={{scale:0.97}} transition={tactileSpring} onClick={()=>go(48)} className="sk-glass-interactive flex min-h-12 items-center gap-3 rounded-2xl px-4 text-left"><span className="text-cyan"><Icon name="calendar" size={24}/></span><span className="text-sm"><strong>{days} Days Together</strong><span className="ml-2 hidden text-muted xl:inline">· Little moments add up</span></span></motion.button>
           </motion.div>
           <div className={`grid gap-5 ${immersive?'':'lg:grid-cols-[minmax(0,1fr)_312px]'}`}>
-            <motion.section layout transition={{duration:0.42,ease:cozyEase}} variants={staggerItem} aria-label="Your sanctuary" className="relative isolate flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[24px] border border-[#47435e] bg-[#211d36] p-4 text-[#f8f7fc] shadow-[0_22px_50px_-24px_rgba(9,10,24,0.9)] sm:min-h-[408px] sm:p-5">
+            <motion.section layout transition={{duration:0.42,ease:cozyEase}} variants={staggerItem} aria-label="Your sanctuary" className="relative isolate flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[28px] border-[1.5px] border-[#67f3ffaa] bg-[#0e1b38] p-4 text-[#f8f7fc] shadow-[0_0_32px_-6px_rgba(56,215,255,0.52),0_0_52px_-16px_rgba(139,92,246,0.45),0_22px_50px_-20px_rgba(4,9,24,0.92)] sm:min-h-[408px] sm:p-5">
               {settings.scene!=='Audio only'&&(
                 <motion.div
                   className="absolute inset-0 -z-20"
@@ -114,34 +116,35 @@ export default function App() {
                 </motion.div>
               )}
               <AmbientSparks active={cinematic} tone="sanctuary"/>
+              <LightPass active={cinematic} duration={6.2} />
               <div className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#100e22_0%,#131127c9_17%,transparent_62%),linear-gradient(115deg,#120f24a0,transparent_60%)]"/>
               <div className="flex items-start justify-between gap-2">
-                <span className="flex items-center gap-2 rounded-full border border-[#e3d7ff51] bg-[#171429e8] px-3 py-1.5 text-xs font-bold tracking-[.07em] backdrop-blur-md">
+                <span className="flex items-center gap-2 rounded-full border border-[#67f3ff99] bg-[#0a1834de] px-3.5 py-1.5 text-xs font-bold tracking-[.07em] text-[#e8faff] shadow-[0_0_18px_-4px_rgba(82,235,255,0.65)] backdrop-blur-md">
                   <span className="relative flex size-2">
-                    {cinematic&&<motion.span animate={{scale:[1,2.2,1],opacity:[0.75,0,0.75]}} transition={{duration:2.6,repeat:Infinity,ease:'easeInOut'}} className="absolute inset-0 rounded-full bg-[#84dfbd]"/>}
-                    <span className="relative size-2 rounded-full bg-[#84dfbd]"/>
+                    {cinematic&&<motion.span animate={{scale:[1,2.2,1],opacity:[0.8,0,0.8]}} transition={{duration:2.6,repeat:Infinity,ease:'easeInOut'}} className="absolute inset-0 rounded-full bg-[#67f3ff]"/>}
+                    <span className="relative size-2 rounded-full bg-[#67f3ff] shadow-[0_0_8px_#67f3ff]"/>
                   </span>
                   YOUR SANCTUARY
                 </span>
-                <IconButton label={immersive?'Exit immersive mode':'Enter immersive mode'} name={immersive?'close':'expand'} pressed={immersive} onClick={()=>setImmersive(v=>!v)} className="!border-[#e3d7ff55] !bg-[#151126e8] !text-white backdrop-blur-md"/>
+                <IconButton label={immersive?'Exit immersive mode':'Enter immersive mode'} name={immersive?'close':'expand'} pressed={immersive} onClick={()=>setImmersive(v=>!v)} className="!rounded-full !border-[#67f3ffaa] !bg-[#0a1834e6] !text-[#e8faff] shadow-[0_0_18px_-4px_rgba(82,235,255,0.65)] backdrop-blur-md"/>
               </div>
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="mb-1 text-sm font-bold text-[#ddd6fe]">{settings.scene==='Audio only'?'Audio-only sanctuary':`${state.time} at ${state.home===23?'the Cabin':state.home===26?'the Bungalow':'the Lake'}`}</p>
-                  <motion.button whileHover={{x:2}} transition={tactileSpring} className="min-h-11 text-left font-display text-[40px] leading-none tracking-tight sm:text-[48px]" onClick={()=>go(15)}>At home with {state.companion.name}<span className="text-[#d7c9ff]">.</span></motion.button>
+                  <p className="mb-1 text-sm font-bold text-[#9df6ff]">{settings.scene==='Audio only'?'Audio-only sanctuary':`${state.time} at ${state.home===23?'the Cabin':state.home===26?'the Bungalow':'the Lake'}`}</p>
+                  <motion.button whileHover={{x:2}} transition={tactileSpring} className="min-h-11 text-left font-display text-[40px] leading-none tracking-tight sm:text-[48px]" onClick={()=>go(15)}>At home with {state.companion.name}<span className="text-[#67f3ff]">.</span></motion.button>
                   <p className="mt-1 max-w-[410px] text-sm text-[#eee8fc]">“I saved you the comfiest seat.”</p>
                 </div>
                 <div className="flex gap-2">
-                  <IconButton label="Open voice controls" name="mic" onClick={()=>go(33)} className="!border-[#e3d7ff55] !bg-[#151126ee] !text-white backdrop-blur-md"/>
-                  <IconButton label={audio?'Turn ambience off':'Turn ambience on'} name={audio?'volume':'mute'} pressed={audio} onClick={()=>setAudio(v=>!v)} className="!border-[#e3d7ff55] !bg-[#151126ee] !text-white backdrop-blur-md"/>
+                  <IconButton label="Open voice controls" name="mic" onClick={()=>go(33)} className="!rounded-full !border-[#67f3ffaa] !bg-[#0a1834eb] !text-[#e8faff] shadow-[0_0_18px_-4px_rgba(82,235,255,0.65)] backdrop-blur-md"/>
+                  <IconButton label={audio?'Turn ambience off':'Turn ambience on'} name={audio?'volume':'mute'} pressed={audio} onClick={()=>setAudio(v=>!v)} className="!rounded-full !border-[#67f3ffaa] !bg-[#0a1834eb] !text-[#e8faff] shadow-[0_0_18px_-4px_rgba(82,235,255,0.65)] backdrop-blur-md"/>
                 </div>
               </div>
             </motion.section>
             <AnimatePresence initial={false}>
               {!immersive&&(
                 <motion.section key="home-side" variants={staggerItem} initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:16}} transition={{duration:0.32,ease:cozyEase}} aria-label="Together today" className="flex flex-col gap-3">
-                  <motion.div whileHover={{y:-2}} transition={tactileSpring} className="rounded-[22px] border border-[#66528d] bg-gradient-to-br from-layer to-panel p-4 shadow-[0_14px_30px_-18px_rgba(167,139,250,0.45)]"><div className="mb-2 flex items-center gap-2 text-sm font-extrabold text-lilac"><Icon name="heart" size={22}/> DAILY CHECK-IN</div><h2 className="font-display text-[27px]">How are you, really?</h2><p className="mt-1 text-sm text-muted">Take a little moment for yourself.</p><Button kind="primary" className="mt-3 w-full justify-between" onClick={()=>go(38)}>{state.moods[day()]?'View today’s check-in':'Check in'} <Icon name="arrow" size={22}/></Button></motion.div>
-                  <div className="flex items-center justify-between gap-2"><h2 className="font-display text-xl">Together today</h2><motion.button type="button" title={activities?'Collapse activities':'Expand activities'} aria-label={activities?'Collapse activities':'Expand activities'} aria-pressed={activities} onClick={()=>setActivities(!activities)} whileTap={{scale:0.9}} className="grid size-12 shrink-0 place-items-center rounded-xl text-ink hover:bg-layer"><motion.span animate={{rotate:activities?90:0}} transition={tactileSpring}><Icon name="chevron" size={24}/></motion.span></motion.button></div>
+                  <motion.div whileHover={{y:-2}} transition={tactileSpring} className="sk-glass relative overflow-hidden rounded-[24px] p-4"><LightPass active={!settings.reduced} duration={5.6} delay={1.1} /><div className="mb-2 flex items-center gap-2 text-sm font-extrabold text-cyan"><Icon name="heart" size={22}/> DAILY CHECK-IN</div><h2 className="font-display text-[27px]">How are you, really?</h2><p className="mt-1 text-sm text-muted">Take a little moment for yourself.</p><Button kind="primary" className="mt-3 w-full justify-between" onClick={()=>go(38)}>{state.moods[day()]?'View today’s check-in':'Check in'} <Icon name="arrow" size={22}/></Button></motion.div>
+                  <div className="flex items-center justify-between gap-2"><h2 className="font-display text-xl">Together today</h2><motion.button type="button" title={activities?'Collapse activities':'Expand activities'} aria-label={activities?'Collapse activities':'Expand activities'} aria-pressed={activities} onClick={()=>setActivities(!activities)} whileTap={{scale:0.9}} className="grid size-12 shrink-0 place-items-center rounded-xl text-cyan hover:bg-layer/60"><motion.span animate={{rotate:activities?90:0}} transition={tactileSpring}><Icon name="chevron" size={24}/></motion.span></motion.button></div>
                   <AnimatePresence initial={false}>
                     {activities&&(
                       <motion.div key="activities-list" initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:0.28,ease:cozyEase}} className="overflow-hidden">
@@ -156,14 +159,14 @@ export default function App() {
           <AnimatePresence initial={false}>
             {!immersive&&(
               <motion.section key="home-worlds" variants={staggerItem} initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} exit={{opacity:0,y:12}} transition={{duration:0.32,ease:cozyEase}} className="mt-8">
-                <div className="mb-4 flex flex-wrap items-end justify-between gap-2"><div><p className="mb-1 text-sm font-extrabold tracking-[.14em] text-lilac">KINDRED WORLDS</p><h2 className="font-display text-[33px] tracking-tight sm:text-[38px]">A little further from everyday</h2></div><Button kind="ghost" onClick={()=>go(19)}>View world map <Icon name="arrow" size={21}/></Button></div>
+                <div className="mb-4 flex flex-wrap items-end justify-between gap-2"><div><p className="mb-1 text-sm font-extrabold tracking-[.14em] text-cyan">KINDRED WORLDS</p><h2 className="font-display text-[33px] tracking-tight sm:text-[38px]">A little further from everyday</h2></div><Button kind="ghost" onClick={()=>go(19)}>View world map <Icon name="arrow" size={21}/></Button></div>
                 <div className="grid gap-4 sm:grid-cols-3">{journeys.slice(0,3).map(j=>(
-                  <motion.button key={j.id} whileHover={{y:-5,scale:1.01}} whileTap={{scale:0.985}} transition={tactileSpring} onClick={()=>{pick({destination:j.id});go(21)}} className="group relative isolate min-h-40 overflow-hidden rounded-2xl border border-line p-4 text-left text-white shadow-[0_14px_30px_-18px_rgba(9,10,24,0.8)] hover:border-lilac sm:min-h-44">
+                  <motion.button key={j.id} whileHover={{y:-5,scale:1.01}} whileTap={{scale:0.985}} transition={tactileSpring} onClick={()=>{pick({destination:j.id});go(21)}} className="group relative isolate min-h-40 overflow-hidden rounded-[24px] border-[1.5px] border-[#67f3ff77] p-4 text-left text-white shadow-[0_0_24px_-8px_rgba(56,215,255,0.48),0_16px_34px_-16px_rgba(4,9,24,0.88)] transition-all hover:border-[#8af6ff] hover:shadow-[0_0_32px_-4px_rgba(82,235,255,0.75)] sm:min-h-44">
                     <Art name={j.img} className="absolute inset-0 -z-20 size-full transition-transform duration-500 ease-out group-hover:scale-108"/>
                     <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#100d20] via-[#100d2052] to-transparent"/>
                     <div className="flex min-h-32 items-end justify-between gap-2">
-                      <div><div className="text-xs font-extrabold tracking-wider text-[#e0d6ff]">{j.meta}</div><div className="mt-1 font-display text-[28px]">{titles[j.id-1]}</div></div>
-                      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/35 bg-[#161225e6] transition-transform duration-300 group-hover:translate-x-1 group-hover:border-lilac"><Icon name="arrow" size={21}/></span>
+                      <div><div className="text-xs font-extrabold tracking-wider text-[#9df6ff]">{j.meta}</div><div className="mt-1 font-display text-[28px]">{titles[j.id-1]}</div></div>
+                      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/80 bg-[radial-gradient(circle_at_30%_25%,#46d8ff,#5b58ff_65%,#8c3aff)] shadow-[0_0_16px_rgba(82,235,255,0.72)] transition-transform duration-300 group-hover:translate-x-1 group-hover:scale-105"><Icon name="arrow" size={21}/></span>
                     </div>
                   </motion.button>
                 ))}</div>
@@ -173,12 +176,12 @@ export default function App() {
         </motion.div>
       ) : (
         <motion.div key={`screen-${id}`} initial={{opacity:0,y:10,scale:0.994}} animate={{opacity:1,y:0,scale:1,transition:{duration:0.24,ease:cozyEase}}} exit={{opacity:0,y:-6,transition:{duration:0.15,ease:cozyEase}}} className="mx-auto max-w-[900px]">
-          <div className="mb-5 flex items-center gap-3"><IconButton name="left" label="Go back" onClick={back}/><div><p className="text-sm font-extrabold tracking-[.1em] text-lilac">{future.includes(id)?'UNIVERSE PREVIEW · FUTURE':id<15?'YOUR FIRST KINDRED':'SOULKINDRED'}</p><h1 className="font-display text-[34px] leading-tight sm:text-[42px]">{titles[id-1]}</h1></div></div>
+          <div className="mb-5 flex items-center gap-3"><IconButton name="left" label="Go back" onClick={back}/><div><p className="text-sm font-extrabold tracking-[.1em] text-cyan">{future.includes(id)?'UNIVERSE PREVIEW · FUTURE':id<15?'YOUR FIRST KINDRED':'SOULKINDRED'}</p><h1 className="font-display text-[34px] leading-tight sm:text-[42px]">{titles[id-1]}</h1></div></div>
           <div className="pb-3"><Suspense fallback={<Card>Opening {titles[id-1]}…</Card>}>{id<=15?<Creator/>:id<=31||id>=55&&id<=60?<Worlds/>:id<=36?<Conversation/>:id<=47?<Wellness/>:id<=54||id>=67&&id<=73?<Collections/>:<Universe/>}</Suspense></div>
         </motion.div>
       )}
       </AnimatePresence>
-      <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-sm text-muted"><p>Calm. Caring. Connections.</p><button className="min-h-11 px-2 font-bold text-lilac" onClick={()=>open('index')}>Prototype Index</button></footer>
+      <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-sm text-muted"><p>Calm. Caring. Connections.</p><button className="min-h-11 px-2 font-bold text-cyan hover:underline" onClick={()=>open('index')}>Prototype Index</button></footer>
     </main>
     <AnimatePresence>
       {showTabs&&(
@@ -200,7 +203,7 @@ export default function App() {
           animate={{opacity:1,y:0,scale:1}}
           exit={{opacity:0,y:16,scale:0.95}}
           transition={tactileSpring}
-          className="fixed inset-x-4 bottom-32 z-40 mx-auto max-w-md rounded-xl border border-lilac bg-layer/95 p-3 text-sm font-bold text-ink shadow-[0_14px_34px_-10px_rgba(167,139,250,0.55)] backdrop-blur-md"
+          className="sk-glass-selected fixed inset-x-4 bottom-32 z-40 mx-auto max-w-md rounded-2xl p-3.5 text-sm font-bold text-ink"
         >
           {notice}
         </motion.div>
@@ -252,7 +255,7 @@ export default function App() {
         <Dialog key="gallery" title="SoulKindred Design System" onClose={()=>open('')} wide>
           <div className="grid gap-4">
             <div className="flex flex-wrap gap-2">{(['Dark','Light','System'] as const).map(t=><Button key={t} kind={settings.theme===t?'primary':'secondary'} onClick={()=>prefs({theme:t})}>{t}</Button>)}</div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{[['Midnight','#171B32'],['Indigo','#292449'],['Lavender','#A78BFA'],['Lilac','#DDD6FE'],['Teal','#45B8BE'],['Blush','#E8A5C7'],['Gold','#EAC477'],['Moonlight','#F8F7FC'],['Slate','#9294AC']].map(([n,c])=><Card key={n}><div className="mb-2 h-8 rounded-lg border border-line" style={{background:c}}/><p className="text-sm font-bold">{n} · {c}</p></Card>)}</div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{[['Outer Cyan Glow','#5CEBFF'],['Midnight Sapphire','#0A142C'],['Indigo','#292449'],['Lavender','#A78BFA'],['Lilac','#DDD6FE'],['Calm Teal','#45B8BE'],['Warm Blush','#F49BE3'],['Golden Sparks','#EAC477'],['Moonlight','#F2FAFF']].map(([n,c])=><Card key={n}><div className="mb-2 h-8 rounded-lg border border-line" style={{background:c,boxShadow:n==='Outer Cyan Glow'?'0 0 16px #5CEBFF':undefined}}/><p className="text-sm font-bold">{n} · {c}</p></Card>)}</div>
             <Card>
               <h3 className="font-display text-2xl">3D Navigation Icons</h3>
               <p className="mt-1 mb-3 text-sm text-muted">Sculpted dimensional icons for the bottom tab bar and side drawer.</p>

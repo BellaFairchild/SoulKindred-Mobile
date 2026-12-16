@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useApp } from './context'
-import { AmbientSparks, cozyEase, staggerItem, staggerList, tactileSpring } from './motion'
+import { AmbientSparks, cozyEase, LightPass, staggerItem, staggerList, tactileSpring } from './motion'
 import { activity, day, journeys, regions, titles } from './prototype'
 import { Art, Button, Card, Dialog, Field, Icon, Row } from './ui'
 
@@ -10,7 +10,7 @@ const regionPlaces=[[],[],['Snowy Lodge','Hot Springs','Mountain Hike'],['Zen Ga
 const decorOptions=['Amber lamp','Velvet chair','Fern planter','Lake print','Rain soundscape','Winter garland']
 const positions=[[24,48],[32,78],[44,23],[56,59],[71,74],[78,34]]
 function WorldMap({choose,cinematic}:{choose:(region:number)=>void;cinematic:boolean}){
-  return <section aria-label="Interactive world map" className="relative isolate min-h-72 overflow-hidden rounded-3xl border border-line bg-[#202647] sm:min-h-96">
+  return <section aria-label="Interactive world map" className="relative isolate min-h-72 overflow-hidden rounded-[28px] border-[1.5px] border-[#67f3ff88] bg-[#0e1b38] shadow-[0_0_30px_-6px_rgba(56,215,255,0.48),0_20px_46px_-20px_rgba(4,9,24,0.88)] sm:min-h-96">
     <svg className="absolute inset-0 -z-10 size-full" viewBox="0 0 720 390" preserveAspectRatio="none" aria-hidden="true">
       <defs><pattern id="chart" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0v25" fill="none" stroke="#b8aaf0" opacity=".17"/></pattern><linearGradient id="land"><stop stopColor="#3e5964"/><stop offset="1" stopColor="#5d4c7c"/></linearGradient></defs>
       <path d="M0 0h720v390H0z" fill="url(#chart)"/><path d="M64 193 111 166l14-36 58-11 38 38 31-18 18-51 50-44 62-14 53 31 15 62 47 6 34-44 78 6 54 50-22 52-51 20-24 73-57 36-48-6-45-41-56 22-31-31-34 30-58 17-57-34-44 5-28-36z" fill="url(#land)" stroke="#ab9bc8" strokeWidth="2"/><path d="M122 316q79-16 109-13t169-75q59 68 113 58m-341-95q49 0 143-100 104 24 247 41M172 191q149 50 228 37" stroke="#eee0bd" strokeDasharray="5 8" opacity=".65" fill="none" strokeWidth="2"/><path d="m273 107 28-39 13 27 24-32 30 53m-243 124 18-32 16 29m193 11 18-32 15 28m145-87 23-32 20 32" fill="none" stroke="#d0c8ee" opacity=".6" strokeWidth="2"/><path d="M657 35v45m-22-22h44m-22-19 12 19-12 17-12-17z" fill="none" stroke="#eac477" opacity=".8"/>
@@ -27,14 +27,14 @@ function WorldMap({choose,cinematic}:{choose:(region:number)=>void;cinematic:boo
         whileHover={{scale:1.18,y:-3}}
         whileTap={{scale:0.92}}
         transition={{delay:i*0.06,...tactileSpring}}
-        className="absolute grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#ddd6fe] bg-[#25213f] text-[#ddd6fe] shadow-[0_8px_20px_-4px_rgba(167,139,250,0.6)] hover:bg-[#563e80]"
+        className="absolute grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-white/90 bg-[radial-gradient(circle_at_28%_22%,#7cf6ff_0%,#33c8ff_30%,#5b58ff_68%,#8c3aff_100%)] text-white shadow-[0_0_20px_rgba(82,235,255,0.82),0_4px_18px_rgba(168,85,247,0.72)]"
       >
         {cinematic&&i<2&&(
           <motion.span
             aria-hidden="true"
             animate={{scale:[1,1.65,1],opacity:[0.55,0,0.55]}}
             transition={{duration:2.8,delay:i*0.7,repeat:Infinity,ease:'easeInOut'}}
-            className="pointer-events-none absolute inset-0 rounded-full border border-[#c6b6ff]"
+            className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#67f3ff]"
           />
         )}
         <Icon name={i===5?'moon':i===4?'home':'map'} size={23}/>
@@ -65,7 +65,7 @@ export function Worlds(){
   useEffect(()=>{if(!note||id!==25||phase===5)return;setGuard(true);const cb=(e:BeforeUnloadEvent)=>{e.preventDefault()};window.addEventListener('beforeunload',cb);return()=>{setGuard(false);window.removeEventListener('beforeunload',cb)}},[note,id,phase,setGuard])
   const toneFor=(img:string)=>img==='fire'?'fire':img==='lake'||img==='beach'?'water':img==='moon'?'starlight':'sanctuary'
   const scene=(img:string,title:string,caption:string,children?:React.ReactNode,fx?:React.ReactNode)=>(
-    <div className="relative isolate flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[24px] border border-line bg-[#211e39] p-5 text-white shadow-[0_20px_46px_-22px_rgba(9,10,24,0.9)] sm:min-h-[365px]">
+    <div className="relative isolate flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[28px] border-[1.5px] border-[#67f3ff99] bg-[#0e1b38] p-5 text-white shadow-[0_0_30px_-6px_rgba(56,215,255,0.5),0_20px_46px_-20px_rgba(4,9,24,0.92)] sm:min-h-[365px]">
       {settings.scene!=='Audio only'&&(
         <motion.div
           className="absolute inset-0 -z-20"
@@ -76,6 +76,7 @@ export function Worlds(){
         </motion.div>
       )}
       <AmbientSparks active={!still&&cinematic} tone={toneFor(img)}/>
+      <LightPass active={!still&&cinematic} duration={6.2} />
       {fx}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#151024] via-[#100c2040] to-transparent"/>
       <h2 className="font-display text-4xl">{title}</h2>
@@ -87,7 +88,7 @@ export function Worlds(){
     <motion.div variants={staggerList} initial="hidden" animate="show" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {list.map(j=>(
         <motion.div key={j.id} variants={staggerItem} whileHover={{y:-4}} transition={tactileSpring}>
-          <Card className="h-full overflow-hidden !p-0"><Art name={j.img} className="h-32 w-full"/><div className="grid gap-2 p-4"><p className="text-xs font-extrabold tracking-wide text-lilac">{j.meta}</p><h2 className="font-display text-2xl">{titles[j.id-1]}</h2><p className="text-sm text-muted">{j.desc}</p><Button onClick={()=>jump(j.id)}>{owned(j.id)?'Explore':'Preview premium journey'} <Icon name="arrow" size={21}/></Button></div></Card>
+          <Card className="h-full overflow-hidden !p-0"><Art name={j.img} className="h-32 w-full"/><div className="grid gap-2 p-4"><p className="text-xs font-extrabold tracking-wide text-cyan">{j.meta}</p><h2 className="font-display text-2xl">{titles[j.id-1]}</h2><p className="text-sm text-muted">{j.desc}</p><Button onClick={()=>jump(j.id)}>{owned(j.id)?'Explore':'Preview premium journey'} <Icon name="arrow" size={21}/></Button></div></Card>
         </motion.div>
       ))}
       {!list.length&&<Card>No journeys match this filter.</Card>}

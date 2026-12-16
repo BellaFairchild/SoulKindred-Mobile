@@ -1,4 +1,4 @@
-import { motion, type Variants } from 'framer-motion'
+import { motion, useReducedMotion, type Variants } from 'framer-motion'
 
 export const cozyEase = [0.22, 1, 0.36, 1] as const
 export const cozySpring = { type: 'spring' as const, stiffness: 320, damping: 28, mass: 0.9 }
@@ -63,7 +63,8 @@ export function AmbientSparks({
   active?: boolean
   tone?: keyof typeof TONES
 }) {
-  if (!active) return null
+  const reduced = useReducedMotion()
+  if (!active || reduced) return null
   const palette = TONES[tone]
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -97,6 +98,34 @@ export function AmbientSparks({
           />
         )
       })}
+    </div>
+  )
+}
+
+export function LightPass({
+  active = true,
+  duration = 5.4,
+  delay = 0.6,
+}: {
+  active?: boolean
+  duration?: number
+  delay?: number
+}) {
+  const reduced = useReducedMotion()
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+      <div
+        className="absolute inset-x-4 top-0 h-[1.5px] rounded-full opacity-90"
+        style={{ background: 'var(--rim-gradient)' }}
+      />
+      {active && !reduced && (
+        <motion.div
+          className="absolute -top-2 left-0 h-6 w-44 rounded-full blur-md"
+          style={{ background: 'var(--lightpass-beam)' }}
+          animate={{ x: [-180, 960] }}
+          transition={{ duration, delay, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1.8 }}
+        />
+      )}
     </div>
   )
 }
