@@ -31,7 +31,7 @@ export const day = (offset = 0) => { const d = new Date(); d.setDate(d.getDate()
 export const flows: [string,number,string][] = [
  ['A · First Kindred',2,''],['B · Daily connection',16,''],['C · Calm journey',18,''],['D · Worry release',25,''],['E · Real-time voice',33,''],['F · Home customization',55,''],['G · Group adventure',61,''],['H · Boutique purchase',67,''],['I · Memory management',35,''],['J · World creation',74,''],
 ]
-export type Entry = { id: number; date: string; title: string; text: string; mood: string; favorite?: boolean }
+export type Entry = { id: number; date: string; title: string; text: string; mood: string; tags?: string[]; favorite?: boolean }
 export type Companion = { name: string; avatar: number; voice: number; persona: number }
 export const initialCompanion: Companion = { name:'Aria', avatar:0, voice:0, persona:1 }
 export function seed() {
@@ -39,7 +39,7 @@ export function seed() {
     companion: initialCompanion, records: Array.from({length:7},(_,i)=>({key:`seed-${i}`,date:day(-i-1)})),
     ledger:[{key:'opening',label:'Opening demo balance',value:120,date:day(-7)}],
     moods: {[day(-1)]:'Good',[day(-2)]:'Okay',[day(-3)]:'Bright'} as Record<string,string>,
-    entries:[{id:1,date:day(-1),title:'A little more room',text:'I took the scenic route home and let myself notice the light in the trees.',mood:'Good',favorite:true}] as Entry[],
+    entries:[{id:1,date:day(-1),title:'A little more room',text:'I took the scenic route home and let myself notice the light in the trees.',mood:'Good',tags:['Nature','Peaceful'],favorite:true}] as Entry[],
     memories:[{id:1,text:'You like slow mornings and the sound of rain.',pinned:true},{id:2,text:'A walk outdoors helps you feel grounded.',pinned:false}],
     allow:false,paused:false,rest:false,
     stamps:[] as number[], album:[] as {title:string;img:string;caption:string}[],

@@ -3,6 +3,7 @@ import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import { BottomNav, type NavTab } from './BottomNav'
 import { Context, type Selection, type Settings } from './context'
 import { Icon3D, type Icon3DName } from './icons3d'
+import { LOTTIE_META, LottieEmoji, MOOD_LOTTIE, type LottieEmojiName } from './LottieEmoji'
 import { AmbientSparks, cozyEase, drawerItem, drawerList, LightPass, staggerItem, staggerList, tactileSpring } from './motion'
 import { initialCompanion, seed, titles, journeys, future, flows, day } from './prototype'
 import { Art, Button, Card, Dialog, Icon, IconButton, Row, Spark, Wave } from './ui'
@@ -43,6 +44,7 @@ export default function App() {
   const [draft,changeDraft]=useState(initialCompanion), [draftMemory,setDraftMemory]=useState(false)
   const [overlay,open]=useState<''|'drawer'|'index'|'future'|'notifications'|'gallery'>('')
   const [notice,toast]=useState(''), [audio,setAudio]=useState(false), [immersive,setImmersive]=useState(false), [activities,setActivities]=useState(true)
+  const [playGalleryLotties,setPlayGalleryLotties]=useState(true)
   const [guard,setGuard]=useState(false), [pending,setPending]=useState<number|null>(null)
   const [osLight,setOsLight]=useState(()=>matchMedia('(prefers-color-scheme: light)').matches)
   const main=useRef<HTMLElement>(null), ambient=useRef<HTMLAudioElement>(null), first=useRef(true)
@@ -143,7 +145,7 @@ export default function App() {
             <AnimatePresence initial={false}>
               {!immersive&&(
                 <motion.section key="home-side" variants={staggerItem} initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:16}} transition={{duration:0.32,ease:cozyEase}} aria-label="Together today" className="flex flex-col gap-3">
-                  <motion.div whileHover={{y:-2}} transition={tactileSpring} className="sk-glass relative overflow-hidden rounded-[24px] p-4"><LightPass active={!settings.reduced} duration={5.6} delay={1.1} /><div className="mb-2 flex items-center gap-2 text-sm font-extrabold text-cyan"><Icon name="heart" size={22}/> DAILY CHECK-IN</div><h2 className="font-display text-[27px]">How are you, really?</h2><p className="mt-1 text-sm text-muted">Take a little moment for yourself.</p><Button kind="primary" className="mt-3 w-full justify-between" onClick={()=>go(38)}>{state.moods[day()]?'View today’s check-in':'Check in'} <Icon name="arrow" size={22}/></Button></motion.div>
+                  <motion.div whileHover={{y:-2}} transition={tactileSpring} className="sk-glass relative overflow-hidden rounded-[24px] p-4"><LightPass active={!settings.reduced} duration={5.6} delay={1.1} /><div className="flex items-start justify-between gap-2"><div><div className="mb-1.5 flex items-center gap-2 text-sm font-extrabold text-cyan"><Icon name="heart" size={22}/> DAILY CHECK-IN</div><h2 className="font-display text-[27px]">{state.moods[day()]?`Today feels ${state.moods[day()]}`:'How are you, really?'}</h2></div><LottieEmoji name={MOOD_LOTTIE[state.moods[day()]]??'mood-good'} size={52} trigger={state.moods[day()]?'loop':'hover'}/></div><p className="mt-1 text-sm text-muted">Take a little moment for yourself.</p><Button kind="primary" className="mt-3 w-full justify-between" onClick={()=>go(38)}>{state.moods[day()]?'View today’s check-in':'Check in'} <Icon name="arrow" size={22}/></Button></motion.div>
                   <div className="flex items-center justify-between gap-2"><h2 className="font-display text-xl">Together today</h2><motion.button type="button" title={activities?'Collapse activities':'Expand activities'} aria-label={activities?'Collapse activities':'Expand activities'} aria-pressed={activities} onClick={()=>setActivities(!activities)} whileTap={{scale:0.9}} className="grid size-12 shrink-0 place-items-center rounded-xl text-cyan hover:bg-layer/60"><motion.span animate={{rotate:activities?90:0}} transition={tactileSpring}><Icon name="chevron" size={24}/></motion.span></motion.button></div>
                   <AnimatePresence initial={false}>
                     {activities&&(
@@ -265,6 +267,23 @@ export default function App() {
                     <Icon3D name={icon} size={40}/>
                     <span className="text-xs font-bold text-muted">{icon}</span>
                   </motion.div>
+                ))}
+              </div>
+            </Card>
+            <Card>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="font-display text-2xl">Wellness & Mood Lottie Emojis</h3>
+                  <p className="mt-1 text-sm text-muted">16 custom offline Lottie animations for moods, journal tags, and relaxation.</p>
+                </div>
+                <Button onClick={()=>setPlayGalleryLotties(p=>!p)}>{playGalleryLotties?'Pause all':'Play all'}</Button>
+              </div>
+              <div className="grid grid-cols-4 gap-2 sm:grid-cols-4">
+                {(Object.keys(LOTTIE_META) as LottieEmojiName[]).map(name=>(
+                  <div key={name} className="sk-glass-interactive grid justify-items-center gap-1 rounded-2xl p-2.5 text-center">
+                    <LottieEmoji name={name} size={48} trigger="hover" active={playGalleryLotties}/>
+                    <span className="text-xs font-bold text-ink">{LOTTIE_META[name].label}</span>
+                  </div>
                 ))}
               </div>
             </Card>

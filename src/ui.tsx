@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { Icon3D, type Icon3DName } from './icons3d'
+import { LottieEmoji, type LottieEmojiName } from './LottieEmoji'
 import { cozyEase, LightPass, tactileSpring } from './motion'
 
 const paths: Record<string,string> = {
@@ -26,12 +27,17 @@ export function IconButton({name,label,onClick,pressed,className=''}:{name:strin
 export function Card({children,className=''}:{children:ReactNode;className?:string}){
   return <div className={`sk-glass relative rounded-[24px] p-5 ${className}`}>{children}</div>
 }
-export function Row({title,desc,icon='spark',icon3d,onClick,selected}:{title:string;desc?:string;icon?:string;icon3d?:Icon3DName;onClick:()=>void;selected?:boolean}){
+export function Row({title,desc,icon='spark',icon3d,lottie,onClick,selected}:{title:string;desc?:string;icon?:string;icon3d?:Icon3DName;lottie?:LottieEmojiName;onClick:()=>void;selected?:boolean}){
+  const [hovered,setHovered]=useState(false)
   return (
     <motion.button
       type="button"
       onClick={onClick}
       aria-pressed={selected}
+      onMouseEnter={lottie?()=>setHovered(true):undefined}
+      onMouseLeave={lottie?()=>setHovered(false):undefined}
+      onFocus={lottie?()=>setHovered(true):undefined}
+      onBlur={lottie?()=>setHovered(false):undefined}
       initial="rest"
       whileHover="hover"
       whileTap="tap"
@@ -43,7 +49,19 @@ export function Row({title,desc,icon='spark',icon3d,onClick,selected}:{title:str
       transition={tactileSpring}
       className={`group flex min-h-14 w-full items-center gap-3 rounded-2xl p-3 text-left ${selected?'sk-glass-selected':'sk-glass-interactive'}`}
     >
-      {icon3d ? (
+      {lottie ? (
+        <motion.span
+          variants={{
+            rest: { scale: 1, y: 0 },
+            hover: { scale: 1.12, y: -1.5 },
+            tap: { scale: 0.94 },
+          }}
+          transition={tactileSpring}
+          className={`relative grid size-13 shrink-0 place-items-center rounded-full border ${selected?'border-white/90 bg-[radial-gradient(circle_at_28%_22%,#92fcff_0%,#33c8ff_28%,#5b58ff_64%,#8c3aff_100%)] shadow-[0_0_18px_rgba(82,235,255,0.75),0_4px_16px_rgba(168,85,247,0.65)]':'border-[#67f3ff66] bg-[radial-gradient(circle_at_30%_25%,rgba(125,245,255,0.22),rgba(91,88,255,0.14)_65%,transparent_100%)] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.4),0_0_16px_-4px_rgba(82,235,255,0.42)]'}`}
+        >
+          <LottieEmoji name={lottie} size={42} trigger="hover" active={Boolean(selected || hovered)} />
+        </motion.span>
+      ) : icon3d ? (
         <motion.span
           variants={{
             rest: { scale: 1, rotate: 0, y: 0 },

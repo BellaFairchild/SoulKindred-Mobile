@@ -21,3 +21,9 @@ Inworld provides speech and expressive output. Serenity, Sunny, Sage and Ember a
 ## Data, safety and commerce
 
 Clerk covers adult confirmation and account state. Convex data model separates private journal entries, AI memory facts, chats, and explicitly selected visual keepsakes. Add auditable consent/revocation, export, deletion and group participant boundaries. Award Sparks through idempotent ledger entries, never sell them or charge inactivity. RevenueCat receipts should be verified before unlocking the provisional paid plans/items; restoration must reconcile entitlements separately from earned rewards. Test locale and free Help resources before launch. Never imply sentience, clinical care, crisis monitoring, or emotional obligations. Never show an upgrade prompt in a distress flow. Future tools require moderation, private invitations, and explicit share/leave/block/report controls.
+
+## Wellness & Mood Lottie emojis
+
+The 16 bundled Lottie JSON animations in `src/lottie/` (`mood-low`, `mood-uneasy`, `mood-okay`, `mood-good`, `mood-bright`, `relax-breathing`, `relax-body`, `relax-grounding`, `relax-bedtime`, `relax-fire`, `relax-quiet`, `relax-gratitude`, `journal-favorite`, `tag-nature`, `tag-peaceful`, `spark-celebrate`) use standard Lottie 5.7.4 vector shape layers and map 1:1 from `lottie-react` on web to `lottie-react-native` in Expo.
+
+Keep animations lazy-loaded and pause on each asset’s configured `heroFrame` (`LOTTIE_META` in `src/LottieEmoji.tsx`) whenever reduced motion or Static scene mode is enabled. Use `trigger="hover"` or `trigger="active"` in pickers and lists to keep unselected cards calm, `trigger="once"` for favorite/grounding bursts, and synchronized speed (`0.375` on the 3s loop for an 8s inhale/exhale cycle) in Guided Breathing.
