@@ -45,6 +45,7 @@ export default function App() {
   const [overlay,open]=useState<''|'drawer'|'index'|'future'|'notifications'|'gallery'>('')
   const [notice,toast]=useState(''), [audio,setAudio]=useState(false), [immersive,setImmersive]=useState(false), [activities,setActivities]=useState(true)
   const [playGalleryLotties,setPlayGalleryLotties]=useState(true)
+  const [bellHover,setBellHover]=useState(false)
   const [guard,setGuard]=useState(false), [pending,setPending]=useState<number|null>(null)
   const [osLight,setOsLight]=useState(()=>matchMedia('(prefers-color-scheme: light)').matches)
   const main=useRef<HTMLElement>(null), ambient=useRef<HTMLAudioElement>(null), first=useRef(true)
@@ -92,7 +93,22 @@ export default function App() {
           >
             <Spark size={22}/>{balance}<span className="hidden sm:inline">Sparks</span>
           </motion.button>
-          <IconButton name="bell" label="Notifications" onClick={()=>open('notifications')} className="hidden !bg-transparent sm:grid"/>
+          <motion.button
+            type="button"
+            title="Notifications"
+            aria-label="Notifications"
+            onClick={()=>open('notifications')}
+            onMouseEnter={()=>setBellHover(true)}
+            onMouseLeave={()=>setBellHover(false)}
+            onFocus={()=>setBellHover(true)}
+            onBlur={()=>setBellHover(false)}
+            whileHover={{scale:1.07}}
+            whileTap={{scale:0.91}}
+            transition={tactileSpring}
+            className={`hidden size-12 shrink-0 place-items-center rounded-xl text-ink sm:grid ${overlay==='notifications'?'sk-glass-selected':'sk-glass-interactive !bg-transparent'}`}
+          >
+            <LottieEmoji name="nav-bell" size={34} trigger="hover" active={bellHover||overlay==='notifications'}/>
+          </motion.button>
           <motion.button whileHover={{scale:1.07}} whileTap={{scale:0.93}} transition={tactileSpring} aria-label="Companion profile" onClick={()=>go(15)} className="hidden size-12 place-items-center rounded-full border-[1.5px] border-[#67f3ff99] bg-layer/70 shadow-[0_0_18px_-3px_rgba(82,235,255,0.7)] hover:border-[#b4f9ff] min-[365px]:grid"><Art name={`avatar-${state.companion.avatar}`} className="size-10 rounded-full"/></motion.button>
         </div>
       </div>
