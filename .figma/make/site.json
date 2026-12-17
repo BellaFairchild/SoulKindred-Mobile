@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A cozy digital sanctuary for adults to create AI companions, explore immersive worlds, journal, and practice gentle, optional wellness activities.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
