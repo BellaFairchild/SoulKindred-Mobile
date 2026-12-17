@@ -91,7 +91,7 @@ export default function App() {
             className="sk-glass-interactive flex h-12 items-center gap-2 rounded-2xl px-3.5 text-sm font-extrabold text-gold"
             aria-label={`${balance} Kindred Sparks`}
           >
-            <Spark size={22}/>{balance}<span className="hidden sm:inline">Sparks</span>
+            <Spark size={22}/><span className="text-xl font-extrabold tabular-nums leading-none">{balance}</span><span className="hidden sm:inline">Sparks</span>
           </motion.button>
           <motion.button
             type="button"
@@ -120,7 +120,7 @@ export default function App() {
         <motion.div key="home-16" variants={staggerList} initial="hidden" animate="show" exit={{opacity:0,y:-8,transition:{duration:0.18,ease:cozyEase}}}>
           <motion.div variants={staggerItem} className="mb-5 flex flex-wrap items-end justify-between gap-3 lg:mb-6">
             <div><div className="mb-2 flex items-center gap-2 text-sm font-extrabold tracking-[.14em] text-cyan"><Icon name="moon" size={22}/> YOUR LITTLE CORNER OF THE UNIVERSE</div><h1 className="font-display text-[38px] leading-[1.08] tracking-[-.035em] sm:text-[54px]">Welcome back, Jamie<span className="text-cyan">.</span></h1><p className="mt-2 text-sm text-muted sm:text-base">Make yourself at home. There’s no rush here.</p></div>
-            <motion.button whileHover={{y:-2,scale:1.015}} whileTap={{scale:0.97}} transition={tactileSpring} onClick={()=>go(48)} className="sk-glass-interactive flex min-h-12 items-center gap-3 rounded-2xl px-4 text-left"><span className="text-cyan"><Icon name="calendar" size={24}/></span><span className="text-sm"><strong>{days} Days Together</strong><span className="ml-2 hidden text-muted xl:inline">· Little moments add up</span></span></motion.button>
+            <motion.button whileHover={{y:-2,scale:1.015}} whileTap={{scale:0.97}} transition={tactileSpring} onClick={()=>go(48)} className="sk-glass-interactive flex min-h-12 items-center gap-3 rounded-2xl px-4 text-left"><span className="text-cyan"><Icon name="calendar" size={24}/></span><span className="text-sm"><strong className="inline-flex items-baseline gap-1.5"><span className="text-xl font-extrabold tabular-nums text-cyan">{days}</span> Days Together</strong><span className="ml-2 hidden text-muted xl:inline">· Little moments add up</span></span></motion.button>
           </motion.div>
           <div className={`grid gap-5 ${immersive?'':'lg:grid-cols-[minmax(0,1fr)_312px]'}`}>
             <motion.section layout transition={{duration:0.42,ease:cozyEase}} variants={staggerItem} aria-label="Your sanctuary" className="relative isolate flex min-h-[390px] flex-col justify-between overflow-hidden rounded-[28px] border-[1.5px] border-[#67f3ffaa] bg-[#0e1b38] p-4 text-[#f8f7fc] shadow-[0_0_32px_-6px_rgba(56,215,255,0.52),0_0_52px_-16px_rgba(139,92,246,0.45),0_22px_50px_-20px_rgba(4,9,24,0.92)] sm:min-h-[408px] sm:p-5">

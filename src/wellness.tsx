@@ -105,7 +105,7 @@ export function Wellness(){
       </div>
       <h2 className="font-display text-3xl">{label}</h2>
       <AnimatePresence mode="wait"><motion.p key={instruction} initial={{opacity:0,y:6}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-6}} transition={{duration:0.25,ease:cozyEase}} role="status" className="max-w-md text-muted">{instruction}</motion.p></AnimatePresence>
-      {id===40?<><p>Step {step+1} of 5 · go at your pace</p><Button onClick={()=>step===4?complete(label):setStep(step+1)}>{step===4?'Finish':'Next step'}</Button></>:<><p>{seconds}s elapsed · no target required</p><Button kind="primary" onClick={()=>setRunning(!running)}>{running?'Pause':'Start'}</Button></>}
+      {id===40?<><p><strong className="text-xl font-extrabold tabular-nums text-cyan">Step {step+1} of 5</strong> · go at your pace</p><Button onClick={()=>step===4?complete(label):setStep(step+1)}>{step===4?'Finish':'Next step'}</Button></>:<><p><strong className="text-2xl font-extrabold tabular-nums text-cyan">{seconds}s</strong> elapsed · no target required</p><Button kind="primary" onClick={()=>setRunning(!running)}>{running?'Pause':'Start'}</Button></>}
       <div className="flex flex-wrap justify-center gap-2"><Button icon="play" onClick={()=>{if(!speakSample('Find a position that feels comfortable. You can stop or rest whenever you want.'))toast('Guidance transcript is shown above.')}}>Play sample guidance</Button><Button onClick={()=>complete(label)}>Finish</Button><Button onClick={()=>go(37)}>Exit</Button></div>
     </Card>
   }
