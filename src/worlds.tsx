@@ -89,7 +89,7 @@ export function Worlds(){
     <motion.div variants={staggerList} initial="hidden" animate="show" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {list.map(j=>(
         <motion.div key={j.id} variants={staggerItem} whileHover={{y:-4}} transition={tactileSpring}>
-          <Card className="h-full overflow-hidden !p-0"><Art name={j.img} className="h-32 w-full"/><div className="grid gap-2 p-4"><p className="text-xs font-extrabold tracking-wide text-cyan">{j.meta}</p><h2 className="font-display text-2xl">{titles[j.id-1]}</h2><p className="text-sm text-muted">{j.desc}</p><Button onClick={()=>jump(j.id)}>{owned(j.id)?'Explore':'Preview premium journey'} <Icon name="arrow" size={21}/></Button></div></Card>
+          <Card className="h-full overflow-hidden !p-0"><Art name={j.img} className="h-32 w-full"/><div className="grid gap-2 p-4"><p className="text-xs font-extrabold tracking-wide text-cyan">{j.meta}</p><h2 className="font-display text-2xl">{titles[j.id-1]}</h2><p className="text-sm text-muted">{j.desc}</p><Button onClick={()=>jump(j.id)}>{owned(j.id)?'Explore':'Premium Journey'} <Icon name="arrow" size={21}/></Button></div></Card>
         </motion.div>
       ))}
       {!list.length&&<Card>No journeys match this filter.</Card>}
