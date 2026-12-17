@@ -21,6 +21,7 @@ export type LottieEmojiName =
   | 'tag-peaceful'
   | 'spark-celebrate'
   | 'nav-bell'
+  | 'nav-map'
 
 export const MOOD_LOTTIE: Record<string, LottieEmojiName> = {
   Low: 'mood-low',
@@ -58,6 +59,7 @@ export const LOTTIE_META: Record<
   'tag-peaceful': { label: 'Peaceful', category: 'Journal & Rewards', heroFrame: 20, speed: 0.8 },
   'spark-celebrate': { label: 'Sparks', category: 'Journal & Rewards', heroFrame: 22, speed: 0.9 },
   'nav-bell': { label: 'Notifications', category: 'Journal & Rewards', heroFrame: 0, speed: 1.0 },
+  'nav-map': { label: 'Map', category: 'Journal & Rewards', heroFrame: 22, speed: 0.9 },
 }
 
 const loaders: Record<LottieEmojiName, () => Promise<{ default: object }>> = {
@@ -78,6 +80,7 @@ const loaders: Record<LottieEmojiName, () => Promise<{ default: object }>> = {
   'tag-peaceful': () => import('./lottie/tag-peaceful.json'),
   'spark-celebrate': () => import('./lottie/spark-celebrate.json'),
   'nav-bell': () => import('./lottie/nav-bell.json'),
+  'nav-map': () => import('./lottie/nav-map.json'),
 }
 
 const cache = new Map<LottieEmojiName, object>()
