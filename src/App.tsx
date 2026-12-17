@@ -199,7 +199,7 @@ export default function App() {
         </motion.div>
       )}
       </AnimatePresence>
-      <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-sm text-muted"><p>Calm. Caring. Connections.</p><button className="min-h-11 px-2 font-bold text-cyan hover:underline" onClick={()=>open('index')}>Prototype Index</button></footer>
+      <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-sm text-muted"><p className="text-[18px] font-bold" style={{fontFamily:"'Maname', serif"}}>Calm. Caring. Connections.</p><button className="min-h-11 px-2 font-bold text-cyan hover:underline" onClick={()=>open('index')}>Prototype Index</button></footer>
     </main>
     <AnimatePresence>
       {showTabs&&(
